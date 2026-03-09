@@ -1,0 +1,46 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Index from "./pages/Index";
+import Matches from "./pages/Matches";
+import Standings from "./pages/Standings";
+import Squad from "./pages/Squad";
+import Coaches from "./pages/Coaches";
+import PlayerAnalytics from "./pages/PlayerAnalytics";
+import TrophyMuseum from "./pages/TrophyMuseum";
+import Media from "./pages/Media";
+import History from "./pages/History";
+import FanZone from "./pages/FanZone";
+import Admin from "./pages/Admin";
+import NotFound from "./pages/NotFound";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/matches" element={<Matches />} />
+          <Route path="/standings" element={<Standings />} />
+          <Route path="/squad" element={<Squad />} />
+          <Route path="/coaches" element={<Coaches />} />
+          <Route path="/analytics" element={<PlayerAnalytics />} />
+          <Route path="/trophy-museum" element={<TrophyMuseum />} />
+          <Route path="/media" element={<Media />} />
+          <Route path="/history" element={<History />} />
+          <Route path="/fan-zone" element={<FanZone />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
